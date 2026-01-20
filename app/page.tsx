@@ -33,7 +33,7 @@ const demos = [
     title: "Re-render Optimization",
     description: "Preventing wasted renders with memo, useMemo, and useCallback.",
     icon: RefreshCw,
-    href: "/",
+    href: "/re-render",
   },
   {
     title: "Caching & Data Fetching",

@@ -36,7 +36,7 @@ export default function OptimizedMemo() {
             <PerformanceMonitor metricLabel="Parent Renders" metricValue={count} />
 
             <div className="flex justify-end mb-8">
-                <Link href="//unoptimized">
+                <Link href="/unoptimized">
                     <Button variant="secondary">← Back to Unoptimized</Button>
                 </Link>
             </div>
