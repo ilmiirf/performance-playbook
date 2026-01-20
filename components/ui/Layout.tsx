@@ -40,11 +40,11 @@ export default function Layout({ children, title, description, backLink = '/' }:
         </div>
       </main>
 
-      <footer className="border-t border-neutral-800 mt-24 py-12 bg-neutral-900/30">
+      {/* <footer className="border-t border-neutral-800 mt-24 py-12 bg-neutral-900/30">
         <div className="max-w-7xl mx-auto px-4 text-center text-neutral-500 text-sm">
           High-Performance Development Playbook Demo
         </div>
-      </footer>
+      </footer> */}
     </div>
   );
 }

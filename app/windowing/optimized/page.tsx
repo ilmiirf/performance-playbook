@@ -11,7 +11,8 @@ import { useRef } from 'react';
 const items = Array.from({ length: 10000 }).map((_, i) => ({
     id: i,
     name: `Item #${i + 1}`,
-    description: `Description for item ${i + 1} - random text ${Math.random().toString(36).substring(7)}`
+    description: `Detailed description for item ${i + 1}. This represents a heavier DOM node with more text content. Random hash: ${Math.random().toString(36).substring(7)}`,
+    image: `https://picsum.photos/seed/${i}/100/100`
 }));
 
 export default function OptimizedWindowing() {
@@ -20,7 +21,7 @@ export default function OptimizedWindowing() {
     const rowVirtualizer = useVirtualizer({
         count: items.length,
         getScrollElement: () => parentRef.current,
-        estimateSize: () => 80, // Estimated row height
+        estimateSize: () => 100, // Taller estimation for heavier rows
         overscan: 5,
     });
 
@@ -71,10 +72,21 @@ export default function OptimizedWindowing() {
                                     height: `${virtualRow.size}px`,
                                     transform: `translateY(${virtualRow.start}px)`,
                                 }}
-                                className="p-4 border-b border-neutral-800 hover:bg-neutral-800 transition-colors"
+                                className="p-4 border-b border-neutral-800 hover:bg-neutral-800 transition-colors flex items-center gap-4"
                             >
-                                <h4 className="font-medium text-neutral-300">{item.name}</h4>
-                                <p className="text-sm text-neutral-500">{item.description}</p>
+                                <img
+                                    src={item.image}
+                                    alt={item.name}
+                                    className="w-16 h-16 rounded-md object-cover bg-neutral-800 flex-shrink-0"
+                                    loading="lazy"
+                                />
+                                <div className="min-w-0 flex-1">
+                                    <div className="flex items-baseline gap-2 mb-1">
+                                        <h4 className="font-medium text-neutral-200 truncate">{item.name}</h4>
+                                        <span className="text-xs font-mono text-neutral-600">ID: {item.id}</span>
+                                    </div>
+                                    <p className="text-sm text-neutral-500 line-clamp-2">{item.description}</p>
+                                </div>
                             </div>
                         );
                     })}

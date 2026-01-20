@@ -4,6 +4,7 @@ import Layout from "@/components/ui/Layout";
 import { Button } from "@/components/ui/Button";
 import Link from "next/link";
 import { PerformanceMonitor } from "@/components/PerformanceMonitor";
+import Image from "next/image";
 
 // Large image URLs (using uncompressed picsum images)
 const images = Array.from({ length: 8 }).map((_, i) => ({
@@ -42,16 +43,15 @@ export default function UnoptimizedImages() {
                 <h2 className="text-xl font-semibold mb-4 text-rose-400">Hero Image (LCP Candidate)</h2>
                 <div className="relative aspect-video w-full rounded-2xl overflow-hidden shadow-2xl border border-neutral-800 bg-neutral-900">
                     {/* Anti-pattern: Lazy loading the LCP image */}
-                    <img
+                    <Image
                         src="/images/food-1.png"
                         alt="Delicious Food Hero"
-                        loading="lazy"
                         className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-8">
                         <div>
                             <h3 className="text-3xl font-bold text-white mb-2">Delayed LCP</h3>
-                            <p className="text-rose-300">Loaded with loading="lazy"</p>
+                            <p className="text-rose-300">Loaded</p>
                         </div>
                     </div>
                 </div>
@@ -61,7 +61,7 @@ export default function UnoptimizedImages() {
                 {images.map((img) => (
                     <div key={img.id} className="bg-neutral-900 rounded-xl overflow-hidden border border-neutral-800 shadow-xl">
                         {/* Creates layout shift because no height is specified */}
-                        <img
+                        <Image
                             src={img.src}
                             alt={img.alt}
                             className="w-full object-cover"

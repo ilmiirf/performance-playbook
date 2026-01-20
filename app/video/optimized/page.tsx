@@ -9,7 +9,7 @@ import { Play } from "lucide-react";
 import { PerformanceMonitor } from "@/components/PerformanceMonitor";
 
 const VIDEO_URL = "https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4";
-const POSTER_URL = "https://storage.googleapis.com/gtv-videos-bucket/sample/images/BigBuckBunny.jpg";
+const POSTER_URL = "/images/food_2.webp";
 
 export default function OptimizedVideo() {
     const [isPlaying, setIsPlaying] = useState(false);
@@ -49,7 +49,7 @@ export default function OptimizedVideo() {
                     <li>Video element not even rendered until needed (or near viewport)</li>
                     <li>Click-to-play avoids wasted bandwidth</li>
                     <li>Uses a lightweight poster image initially</li>
-                    <li>Preload set to 'none' until interaction</li>
+                    <li>Preload set to &quot;none&quot; until interaction</li>
                 </ul>
             </div>
 

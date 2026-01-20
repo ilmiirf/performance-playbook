@@ -34,7 +34,6 @@ const demos = [
     description: "Preventing wasted renders with memo, useMemo, and useCallback.",
     icon: RefreshCw,
     href: "/re-render",
-    withChildren: true,
   },
   {
     title: "Caching & Data Fetching",
@@ -91,26 +90,16 @@ export default function Home() {
                 </div>
 
                 <div className="grid grid-cols-2 gap-3 mt-auto relative z-20">
-                  {demo.withChildren ? (
-                    <Link href={`${demo.href}`} className="w-full">
-                      <button className="w-full py-2 px-3 rounded-md bg-neutral-800 hover:bg-rose-900/40 hover:text-rose-200 text-neutral-400 text-xs font-medium transition-colors border border-transparent hover:border-rose-500/30">
-                        Start
-                      </button>
-                    </Link>
-                  ) : (
-                    <>
-                      <Link href={`${demo.href}/unoptimized`} className="w-full">
-                        <button className="w-full py-2 px-3 rounded-md bg-neutral-800 hover:bg-rose-900/40 hover:text-rose-200 text-neutral-400 text-xs font-medium transition-colors border border-transparent hover:border-rose-500/30">
-                          Unoptimized
-                        </button>
-                      </Link>
-                      <Link href={`${demo.href}/optimized`} className="w-full">
-                        <button className="w-full py-2 px-3 rounded-md bg-neutral-800 hover:bg-emerald-900/40 hover:text-emerald-200 text-neutral-400 text-xs font-medium transition-colors border border-transparent hover:border-emerald-500/30 flex items-center justify-center gap-1">
-                          Optimized <ArrowRight size={10} />
-                        </button>
-                      </Link>
-                    </>
-                  )}
+                  <Link href={`${demo.href}/unoptimized`} className="w-full">
+                    <button className="w-full py-2 px-3 rounded-md bg-neutral-800 hover:bg-rose-900/40 hover:text-rose-200 text-neutral-400 text-xs font-medium transition-colors border border-transparent hover:border-rose-500/30">
+                      Unoptimized
+                    </button>
+                  </Link>
+                  <Link href={`${demo.href}/optimized`} className="w-full">
+                    <button className="w-full py-2 px-3 rounded-md bg-neutral-800 hover:bg-emerald-900/40 hover:text-emerald-200 text-neutral-400 text-xs font-medium transition-colors border border-transparent hover:border-emerald-500/30 flex items-center justify-center gap-1">
+                      Optimized <ArrowRight size={10} />
+                    </button>
+                  </Link>
                 </div>
               </Card>
             </div>
