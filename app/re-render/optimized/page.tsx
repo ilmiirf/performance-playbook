@@ -31,12 +31,12 @@ export default function OptimizedMemo() {
         <Layout
             title="React.memo: Optimized"
             description="The child component IS memoized with React.memo. It ignores parent updates if its props haven't changed."
-            backLink="/re-render"
+            backLink="/"
         >
             <PerformanceMonitor metricLabel="Parent Renders" metricValue={count} />
 
             <div className="flex justify-end mb-8">
-                <Link href="/re-render/unoptimized">
+                <Link href="//unoptimized">
                     <Button variant="secondary">← Back to Unoptimized</Button>
                 </Link>
             </div>

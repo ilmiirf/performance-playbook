@@ -31,12 +31,12 @@ export default function UnoptimizedMemo() {
         <Layout
             title="React.memo: Unoptimized"
             description="The child component here is NOT memoized. Whenever the parent state changes (counter), the child re-renders needlessly even though its props are static."
-            backLink="/re-render"
+            backLink="/"
         >
             <PerformanceMonitor metricLabel="Parent Renders" metricValue={count} />
 
             <div className="flex justify-end mb-8">
-                <Link href="/re-render/optimized">
+                <Link href="//optimized">
                     <Button>Switch to Optimized Version →</Button>
                 </Link>
             </div>
